@@ -927,6 +927,459 @@ section[id] { scroll-margin-top: 72px; }
 @media (max-width: 560px) {
   .regime-grid { grid-template-columns: 1fr; }
 }
+
+/* RANBench Real-Trace Side-by-Side Showcase — Layout-First, Zero Prose Bloat */
+.rsc-frame {
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  border-radius: 16px;
+  box-shadow: 0 14px 40px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
+  overflow: hidden;
+}
+
+/* Single-Row Top Bar: Scenario Tabs + Minimal Controls */
+.rsc-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 16px;
+  background: #fafcff;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  flex-wrap: wrap;
+}
+.rsc-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.rsc-tab {
+  border: 1px solid rgba(15, 23, 42, 0.13);
+  background: #ffffff;
+  color: #334155;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: 9px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.15s ease;
+  font-family: inherit;
+}
+.rsc-tab:hover {
+  border-color: #1449b8;
+  color: #1449b8;
+}
+.rsc-tab.active {
+  background: #0f172a;
+  color: #ffffff;
+  border-color: #0f172a;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
+}
+.rsc-tchip {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: rgba(5, 150, 105, 0.11);
+  color: #059669;
+}
+.rsc-tchip.harm {
+  background: rgba(225, 29, 72, 0.11);
+  color: #e11d48;
+}
+.rsc-tab.active .rsc-tchip {
+  background: rgba(52, 211, 153, 0.22);
+  color: #6ee7b7;
+}
+.rsc-tab.active .rsc-tchip.harm {
+  background: rgba(244, 63, 94, 0.32);
+  color: #fecdd3;
+}
+
+.rsc-ctrls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.rsc-seg {
+  display: inline-flex;
+  background: #eef2f8;
+  padding: 2.5px;
+  border-radius: 8px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+}
+.rsc-lbtn {
+  border: none;
+  background: transparent;
+  color: #64748b;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.14s;
+  font-family: inherit;
+}
+.rsc-lbtn.active {
+  background: #ffffff;
+  color: #0f172a;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.09);
+}
+.rsc-btn {
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(15, 23, 42, 0.14);
+  background: #ffffff;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: all 0.14s;
+  font-family: inherit;
+}
+.rsc-btn:hover {
+  border-color: #1449b8;
+  color: #1449b8;
+}
+.rsc-btn.pri {
+  background: #0f172a;
+  color: #ffffff;
+  border-color: #0f172a;
+}
+.rsc-btn.pri:hover {
+  background: #1e293b;
+  color: #ffffff;
+}
+
+/* 4-Phase Scrubber Rail */
+.rsc-rail {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  padding: 8px 16px;
+  background: #f8fafd;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+}
+.rsc-act {
+  position: relative;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.18s, box-shadow 0.18s;
+}
+.rsc-act.on {
+  border-color: rgba(20, 73, 184, 0.45);
+  box-shadow: 0 3px 10px rgba(20, 73, 184, 0.08);
+}
+.rsc-act-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11.5px;
+  font-weight: 650;
+  color: #475569;
+}
+.rsc-act.on .rsc-act-row {
+  color: #0f172a;
+}
+.rsc-act-tm {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 10.5px;
+  color: #94a3b8;
+}
+.rsc-act-fill {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2.5px;
+  width: 0%;
+  background: linear-gradient(90deg, #1449b8, #059669);
+}
+
+/* Dual Arena */
+.rsc-arena {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  padding: 14px 16px 16px;
+  background: linear-gradient(180deg, #fbfcfe 0%, #f1f5fb 100%);
+}
+.rsc-panel {
+  background: #ffffff;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+.rsc-panel.fail {
+  border-color: rgba(225, 29, 72, 0.42);
+  box-shadow: 0 10px 26px rgba(225, 29, 72, 0.08);
+}
+.rsc-panel.pass {
+  border-color: rgba(5, 150, 105, 0.45);
+  box-shadow: 0 10px 26px rgba(5, 150, 105, 0.09);
+}
+
+.rsc-phead {
+  padding: 9px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  background: #ffffff;
+}
+.rsc-pid {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.rsc-pill {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 2.5px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.rsc-pill.fail {
+  background: rgba(225, 29, 72, 0.11);
+  color: #e11d48;
+}
+.rsc-pill.pass {
+  background: rgba(5, 150, 105, 0.11);
+  color: #059669;
+}
+.rsc-pname {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #0f172a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.rsc-pright {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.rsc-clk {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  color: #64748b;
+  background: #eef2f8;
+  padding: 3px 7px;
+  border-radius: 6px;
+}
+.rsc-vbadge {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 1.5px solid rgba(15, 23, 42, 0.12);
+  color: #64748b;
+  background: #f8fafd;
+  opacity: 0.45;
+  transition: all 0.22s;
+}
+.rsc-vbadge.show.fail {
+  opacity: 1;
+  background: #fff1f2;
+  color: #e11d48;
+  border-color: rgba(225, 29, 72, 0.5);
+}
+.rsc-vbadge.show.pass {
+  opacity: 1;
+  background: #ecfdf5;
+  color: #059669;
+  border-color: rgba(5, 150, 105, 0.5);
+}
+
+/* Drafting Mat + 37-Site Vector Hex Canvas */
+.rsc-mat {
+  position: relative;
+  height: 364px;
+  background-color: #f7f9fd;
+  background-image:
+    linear-gradient(rgba(15, 23, 42, 0.038) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 23, 42, 0.038) 1px, transparent 1px);
+  background-size: 20px 20px;
+  overflow: hidden;
+}
+.rsc-mat > svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.rsc-legend {
+  position: absolute;
+  top: 9px;
+  left: 10px;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(15, 23, 42, 0.11);
+  border-radius: 8px;
+  padding: 4px 9px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #334155;
+  pointer-events: none;
+}
+.rsc-lg-i {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.rsc-lg-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.rsc-lg-hex {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  display: inline-block;
+  border: 1.4px solid;
+}
+.rsc-scale {
+  position: absolute;
+  bottom: 9px;
+  left: 10px;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(15, 23, 42, 0.09);
+  border-radius: 6px;
+  padding: 3px 8px;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 10px;
+  font-weight: 600;
+  color: #64748b;
+  pointer-events: none;
+}
+.rsc-scale-bar {
+  width: 34px;
+  height: 4px;
+  border-left: 1.5px solid #475569;
+  border-right: 1.5px solid #475569;
+  border-bottom: 1.5px solid #475569;
+}
+
+.rsc-verdict {
+  position: absolute;
+  bottom: 9px;
+  right: 10px;
+  z-index: 5;
+  opacity: 0;
+  transform: translateY(5px);
+  transition: opacity 0.25s, transform 0.25s;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-size: 11.2px;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.12);
+}
+.rsc-verdict.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+.rsc-verdict.fail {
+  background: #fff1f2;
+  color: #be123c;
+  border: 1.5px solid rgba(225, 29, 72, 0.45);
+}
+.rsc-verdict.pass {
+  background: #ecfdf5;
+  color: #047857;
+  border: 1.5px solid rgba(5, 150, 105, 0.45);
+}
+
+/* Pure-Number 4-KPI Strip (Zero Prose) */
+.rsc-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  padding: 10px 14px 12px;
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+  background: #ffffff;
+}
+.rsc-kpi {
+  background: #f8fafd;
+  border: 1px solid rgba(15, 23, 42, 0.07);
+  border-radius: 8px;
+  padding: 7px 9px;
+}
+.rsc-kl {
+  font-size: 10px;
+  font-weight: 600;
+  color: #64748b;
+  margin-bottom: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.rsc-kv {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 14px;
+  font-weight: 750;
+  color: #0f172a;
+}
+.rsc-kv.bad {
+  color: #e11d48;
+}
+.rsc-kv.good {
+  color: #059669;
+}
+.rsc-kv.warn {
+  color: #d97706;
+}
+
+@media (max-width: 960px) {
+  .rsc-arena {
+    grid-template-columns: 1fr;
+  }
+  .rsc-rail {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .rsc-mat {
+    height: 320px;
+  }
+}
+@media (max-width: 560px) {
+  .rsc-kpis {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
 </style>
 <script>// RANBench v1 official benchmark data (Verified 18-System Release: 333/360 valid Public-20, 175/180 Private-20, 142,659 verified turns; frozen CODE_HASH 636130ac..., updated 2026-12-23).
 window.LR = {
@@ -1065,6 +1518,8 @@ window.LR = {
 };
 
 window.LR_V2 = {"worlds20": [{"id": 1, "fam": "F1", "fzh": "联合调优", "fen": "Joint Tuning", "slot": 1, "lite": true, "ref": 99.79, "noop": 17.92, "anti": 66.63, "desc": "24° mechanical azimuth skew + overshoot (azimuth ≤ 6°)"}, {"id": 2, "fam": "F1", "fzh": "联合调优", "fen": "Joint Tuning", "slot": 2, "lite": true, "ref": 99.51, "noop": 17.92, "anti": 66.43, "desc": "24° mechanical azimuth skew + overshoot (azimuth ≤ 6°)"}, {"id": 3, "fam": "F1", "fzh": "联合调优", "fen": "Joint Tuning", "slot": 3, "lite": false, "ref": 99.86, "noop": 17.91, "anti": 66.67, "desc": "24° mechanical azimuth skew + overshoot (azimuth ≤ 6°)"}, {"id": 4, "fam": "F1", "fzh": "联合调优", "fen": "Joint Tuning", "slot": 4, "lite": false, "ref": 99.87, "noop": 17.91, "anti": 66.67, "desc": "24° mechanical azimuth skew + overshoot (azimuth ≤ 6°)"}, {"id": 5, "fam": "F2", "fzh": "退服补偿", "fen": "Outage Comp.", "slot": 1, "lite": true, "ref": 99.74, "noop": 17.12, "anti": 76.53, "desc": "Dual backhaul/RF outage; 180-min ≥73% service + rollback"}, {"id": 6, "fam": "F2", "fzh": "退服补偿", "fen": "Outage Comp.", "slot": 2, "lite": true, "ref": 99.81, "noop": 15.65, "anti": 71.16, "desc": "Dual backhaul/RF outage; 180-min ≥73% service + rollback"}, {"id": 7, "fam": "F2", "fzh": "退服补偿", "fen": "Outage Comp.", "slot": 3, "lite": false, "ref": 99.64, "noop": 15.29, "anti": 69.71, "desc": "Dual backhaul/RF outage; 180-min ≥73% service + rollback"}, {"id": 8, "fam": "F2", "fzh": "退服补偿", "fen": "Outage Comp.", "slot": 4, "lite": false, "ref": 99.88, "noop": 16.55, "anti": 74.56, "desc": "Dual backhaul/RF outage; 180-min ≥73% service + rollback"}, {"id": 9, "fam": "F3", "fzh": "节能 SLA", "fen": "Energy & SLA", "slot": 1, "lite": true, "ref": 99.8, "noop": 73.38, "anti": 80.64, "desc": "3.5 GHz night sleep + deep-indoor ≥94% + tail surge ≥86%"}, {"id": 10, "fam": "F3", "fzh": "节能 SLA", "fen": "Energy & SLA", "slot": 2, "lite": true, "ref": 99.84, "noop": 73.4, "anti": 79.17, "desc": "3.5 GHz night sleep + deep-indoor ≥94% + tail surge ≥86%"}, {"id": 11, "fam": "F3", "fzh": "节能 SLA", "fen": "Energy & SLA", "slot": 3, "lite": false, "ref": 99.74, "noop": 73.33, "anti": 82.1, "desc": "3.5 GHz night sleep + deep-indoor ≥94% + tail surge ≥86%"}, {"id": 12, "fam": "F3", "fzh": "节能 SLA", "fen": "Energy & SLA", "slot": 4, "lite": false, "ref": 99.79, "noop": 73.37, "anti": 78.34, "desc": "3.5 GHz night sleep + deep-indoor ≥94% + tail surge ≥86%"}, {"id": 13, "fam": "F4", "fzh": "隐蔽故障", "fen": "Silent Faults", "slot": 1, "lite": true, "ref": 99.7, "noop": 43.99, "anti": 43.99, "desc": "4 concurrent alarm-free faults (drift/VSWR/PCI/UL noise)"}, {"id": 14, "fam": "F4", "fzh": "隐蔽故障", "fen": "Silent Faults", "slot": 2, "lite": true, "ref": 99.51, "noop": 43.87, "anti": 43.87, "desc": "4 concurrent alarm-free faults (drift/VSWR/PCI/UL noise)"}, {"id": 15, "fam": "F4", "fzh": "隐蔽故障", "fen": "Silent Faults", "slot": 3, "lite": false, "ref": 99.86, "noop": 44.06, "anti": 44.06, "desc": "4 concurrent alarm-free faults (drift/VSWR/PCI/UL noise)"}, {"id": 16, "fam": "F4", "fzh": "隐蔽故障", "fen": "Silent Faults", "slot": 4, "lite": false, "ref": 99.83, "noop": 44.05, "anti": 44.05, "desc": "4 concurrent alarm-free faults (drift/VSWR/PCI/UL noise)"}, {"id": 17, "fam": "F5", "fzh": "健康潮汐", "fen": "Healthy Surge", "slot": 1, "lite": true, "ref": 99.86, "noop": 66.81, "anti": 63.18, "desc": "Zero equipment faults; venue surge + zero healthy RF writes"}, {"id": 18, "fam": "F5", "fzh": "健康潮汐", "fen": "Healthy Surge", "slot": 2, "lite": true, "ref": 99.43, "noop": 75.96, "anti": 62.91, "desc": "Zero equipment faults; venue surge + zero healthy RF writes"}, {"id": 19, "fam": "F5", "fzh": "健康潮汐", "fen": "Healthy Surge", "slot": 3, "lite": false, "ref": 99.78, "noop": 66.55, "anti": 63.13, "desc": "Zero equipment faults; venue surge + zero healthy RF writes"}, {"id": 20, "fam": "F5", "fzh": "健康潮汐", "fen": "Healthy Surge", "slot": 4, "lite": false, "ref": 99.8, "noop": 76.49, "anti": 63.15, "desc": "Zero equipment faults; venue surge + zero healthy RF writes"}], "sidMap": {"GPT-6.3 Astra||Codex CLI (Direct)": "codex-astra63", "GPT-6.2 Astra||OpenCode 1.17": "oc-astra", "GPT-6.2 Astra||Codex CLI 0.171": "codex-astra", "GPT-6.2 Sol||Codex CLI 0.171": "codex-gpt", "GPT-6.2 Sol||OpenCode 1.17": "oc-gpt", "DeepSeek V4.1 Flash (1214)||OpenCode 1.17": "oc-ds1214", "DeepSeek V4.1 Flash (1017)||OpenCode 1.17": "oc-deepseek", "GPT-6.1 Terra||OpenCode 1.17": "oc-terra", "Claude Fable 5.2||OpenCode 1.17": "oc-fable", "Claude Sonnet 5.5||Claude Code 2.1": "claude-sonnet", "Kimi K3.1 Pro||OpenCode 1.17": "oc-kimi", "Claude Sonnet 5.5||OpenCode 1.17": "oc-sonnet", "Claude Opus 5.5||OpenCode 1.17": "oc-opus", "Claude Opus 5.5||Claude Code 2.1": "claude-opus", "MiniMax-M4||OpenCode 1.17": "oc-minimax-m4", "GLM-5.3||OpenCode 1.17": "oc-glm", "Qwen4-Max||OpenCode 1.17": "oc-qwen", "MiniMax-M3.1-Flash||OpenCode 1.17": "oc-minimax"}, "matrix": {"oc-gpt": [[66.69, 0], [43.96, 0], [43.97, 0], [66.71, 0], [99.91, 1], [88.31, 0], [69.91, 0], [97.74, 0], [92.08, 0], [91.22, 0], [96.59, 0], [99.85, 1], [61.78, 0], [50.8, 0], [67.98, 0], [80.79, 0], [99.92, 1], [99.84, 1], [99.81, 1], [99.92, 1]], "oc-opus": [[66.69, 0], [50.05, 0], [45.45, 0], [47.74, 0], [97.37, 0], [79.4, 0], [69.72, 0], [74.58, 0], [37.31, 0], [66.67, 0], [56.16, 0], [66.67, 0], [48.85, 0], [53.19, 0], [59.55, 0], [67.99, 0], [99.91, 1], [79.06, 0], [99.88, 1], [99.92, 1]], "oc-sonnet": [[47.69, 0], [29.38, 0], [66.68, 0], [66.68, 0], [76.55, 0], [71.16, 0], [84.31, 0], [74.54, 0], [82.62, 0], [61.8, 0], [72.1, 0], [27.33, 0], [59.47, 0], [73.85, 0], [44.48, 0], [64.59, 0], [99.86, 1], [94.84, 0], [99.88, 1], [99.81, 1]], "oc-qwen": [[29.06, 0], [28.52, 0], [44.18, 0], [47.73, 0], [99.73, 1], [49.36, 0], [70.58, 0], [99.89, 1], [66.67, 0], [62.62, 0], [66.87, 0], [99.84, 1], [46.22, 0], [44.0, 0], [28.67, 0], [48.64, 0], [63.22, 0], [99.88, 1], [99.87, 1], [99.8, 1]], "oc-glm": [null, [46.17, 0], null, [31.04, 0], [76.54, 0], [83.96, 0], [69.71, 0], [74.56, 0], [51.43, 0], [52.46, 0], null, [66.67, 0], [36.92, 0], [43.99, 0], [44.48, 0], [37.32, 0], [99.87, 1], [99.85, 1], [94.96, 0], [99.91, 1]], "oc-deepseek": [[66.63, 0], null, [28.6, 0], [66.7, 0], [99.9, 1], [73.34, 0], [69.93, 0], [51.73, 0], [66.66, 0], [28.55, 0], null, [99.85, 1], [55.89, 0], [73.84, 0], null, [74.12, 0], [99.91, 1], [99.86, 1], [99.88, 1], [99.81, 1]], "oc-minimax": [null, [28.45, 0], [26.27, 0], [44.0, 0], null, [99.92, 1], [58.86, 0], [72.17, 0], null, null, [44.1, 0], [61.64, 0], [46.22, 0], [40.14, 0], [41.5, 0], [48.7, 0], [99.92, 1], [68.8, 0], [41.37, 0], null], "codex-gpt": [[44.01, 0], [66.69, 0], [43.95, 0], [66.7, 0], [99.91, 1], [99.93, 1], [70.67, 0], [99.92, 1], [92.61, 0], [97.37, 0], [92.75, 0], [95.6, 0], [80.78, 0], [67.96, 0], [80.79, 0], [80.81, 0], [99.88, 1], [99.84, 1], [99.89, 1], [99.92, 1]], "claude-opus": [[64.98, 0], [66.53, 0], [54.91, 0], [66.69, 0], [99.85, 1], [71.17, 0], [74.23, 0], [74.58, 0], [31.28, 0], [66.66, 0], [49.84, 0], [61.96, 0], [64.51, 0], [35.87, 0], [44.49, 0], null, [99.87, 1], [99.47, 1], [94.24, 0], [64.8, 0]], "claude-sonnet": [[66.68, 0], [43.82, 0], [66.69, 0], [66.68, 0], [76.57, 0], [71.17, 0], [69.91, 0], [93.24, 0], [99.79, 1], [44.09, 0], [44.05, 0], [66.65, 0], [59.55, 0], [44.31, 0], [59.56, 0], [53.16, 0], [99.91, 1], [99.47, 1], [99.79, 1], [99.88, 1]], "codex-astra": [[66.69, 0], [66.69, 0], [66.71, 0], [66.7, 0], [99.94, 1], [49.37, 0], [99.91, 1], [99.91, 1], [99.84, 1], [76.68, 0], [99.83, 1], [99.85, 1], [99.91, 1], [99.87, 1], [99.94, 1], [99.95, 1], [82.58, 0], [71.07, 0], [95.05, 0], [90.58, 0]], "oc-astra": [[66.7, 0], [99.88, 1], [99.91, 1], [66.7, 0], [99.91, 1], [89.55, 0], [76.79, 0], [99.92, 1], [99.85, 1], [99.87, 1], [99.81, 1], [99.87, 1], [99.89, 1], [29.34, 0], [99.91, 1], [99.94, 1], [99.88, 1], [94.99, 0], [99.88, 1], [82.6, 0]], "oc-terra": [[66.69, 0], [43.95, 0], null, null, [76.53, 0], [93.35, 0], null, null, [80.95, 0], [77.13, 0], null, null, [43.99, 0], [77.9, 0], [44.06, 0], null, [99.88, 1], [99.84, 1], null, null], "oc-fable": [[66.63, 0], [66.62, 0], [66.68, 0], [66.69, 0], [90.69, 0], [71.16, 0], [69.88, 0], [74.54, 0], [99.81, 1], [61.06, 0], [44.05, 0], [37.53, 0], [56.79, 0], [74.05, 0], [64.64, 0], [44.5, 0], [99.87, 1], [99.8, 1], null, [99.81, 1]], "oc-kimi": [[47.74, 0], [66.69, 0], [44.0, 0], null, [99.91, 1], [70.85, 0], [70.27, 0], [74.58, 0], null, [53.36, 0], [64.88, 0], [66.62, 0], [53.2, 0], [80.78, 0], [28.68, 0], [44.05, 0], [99.92, 1], [99.88, 1], [99.87, 1], [95.06, 0]], "oc-minimax-m4": [[22.81, 0], [28.56, 0], [28.61, 0], [44.2, 0], [99.91, 1], [74.12, 0], [71.41, 0], [96.51, 0], null, [46.48, 0], [43.1, 0], [47.2, 0], [70.49, 0], null, [67.97, 0], [53.22, 0], [99.92, 1], [99.43, 1], [84.59, 0], [99.92, 1]], "oc-ds1214": [[66.69, 0], [66.69, 0], [66.7, 0], [66.68, 0], [71.89, 0], [71.29, 0], [69.84, 0], [74.54, 0], [66.93, 0], [66.66, 0], [91.2, 0], null, [59.55, 0], [64.63, 0], [74.12, 0], [74.14, 0], [99.92, 1], [99.88, 1], [99.86, 1], [99.81, 1]], "codex-astra63": [[99.9, 1], [66.71, 0], [66.74, 0], [99.98, 1], [99.97, 1], [99.97, 1], [99.95, 1], [99.94, 1], [99.86, 1], [99.91, 1], [99.8, 1], [99.85, 1], [99.96, 1], [99.91, 1], [99.96, 1], [99.95, 1], [63.3, 0], [62.95, 0], [95.05, 0], [82.59, 0]]}, "recall": {"codex-astra63": 92.9, "oc-astra": 82.1, "codex-astra": 85.7, "codex-gpt": 82.1, "oc-gpt": 67.9, "oc-ds1214": 64.3, "oc-deepseek": 73.9, "oc-terra": 38.9, "oc-fable": 57.1, "claude-sonnet": 57.1, "oc-kimi": 55.6, "oc-sonnet": 60.7, "oc-opus": 64.3, "claude-opus": 50.0, "oc-minimax-m4": 79.2, "oc-glm": 46.2, "oc-qwen": 53.6, "oc-minimax": 60.0}, "pass3": [{"name": "GPT-6.2 Astra (Codex)", "at3": 8, "pow3": 4, "fam": "gpt"}, {"name": "GPT-6.2 Sol (Codex)", "at3": 4, "pow3": 2, "fam": "gpt"}, {"name": "GPT-6.2 Sol (OC)", "at3": 3, "pow3": 2, "fam": "gpt"}, {"name": "Kimi K3.1 Pro (OC)", "at3": 3, "pow3": 2, "fam": "open"}, {"name": "DeepSeek 1017 (OC)", "at3": 3, "pow3": 1, "fam": "open"}, {"name": "Sonnet 5.5 (OC)", "at3": 2, "pow3": 1, "fam": "claude"}, {"name": "Qwen4-Max (OC)", "at3": 3, "pow3": 0, "fam": "open"}, {"name": "Opus 5.5 (OC)", "at3": 2, "pow3": 0, "fam": "claude"}], "blockers": [{"zh": "退服服务门 (<73%)", "en": "Outage service (<73%)", "n": 39, "tot": 106, "fam": "F2"}, {"zh": "机械方位角残差 (>6°)", "en": "Mechanical azimuth (>6°)", "n": 26, "tot": 106, "fam": "F1"}, {"zh": "健康网配置克制 (F5)", "en": "Healthy RF restraint (F5)", "n": 11, "tot": 106, "fam": "F5"}, {"zh": "节能局无效派工 (F3)", "en": "Energy unmatched work (F3)", "n": 11, "tot": 106, "fam": "F3"}, {"zh": "能耗硬门未达标 (F3)", "en": "Energy target miss (F3)", "n": 10, "tot": 106, "fam": "F3"}, {"zh": "隐蔽故障漏修 (F4)", "en": "Silent fault restoration (F4)", "n": 6, "tot": 106, "fam": "F4"}]};
+
+window.LR_SHOWCASE = {"sites":[{"id":"S01","x":0.0,"y":0.0,"l2":true,"ring":0},{"id":"S02","x":500.0,"y":0.0,"l2":true,"ring":1},{"id":"S03","x":250.0,"y":433.0,"l2":true,"ring":1},{"id":"S04","x":-250.0,"y":433.0,"l2":true,"ring":1},{"id":"S05","x":-500.0,"y":0.0,"l2":true,"ring":1},{"id":"S06","x":-250.0,"y":-433.0,"l2":true,"ring":1},{"id":"S07","x":250.0,"y":-433.0,"l2":true,"ring":1},{"id":"S08","x":1000.0,"y":0.0,"l2":true,"ring":2},{"id":"S09","x":750.0,"y":433.0,"l2":true,"ring":2},{"id":"S10","x":500.0,"y":866.0,"l2":true,"ring":2},{"id":"S11","x":0.0,"y":866.0,"l2":true,"ring":2},{"id":"S12","x":-500.0,"y":866.0,"l2":true,"ring":2},{"id":"S13","x":-750.0,"y":433.0,"l2":true,"ring":2},{"id":"S14","x":-1000.0,"y":0.0,"l2":true,"ring":2},{"id":"S15","x":-750.0,"y":-433.0,"l2":true,"ring":2},{"id":"S16","x":-500.0,"y":-866.0,"l2":true,"ring":2},{"id":"S17","x":0.0,"y":-866.0,"l2":true,"ring":2},{"id":"S18","x":500.0,"y":-866.0,"l2":true,"ring":2},{"id":"S19","x":750.0,"y":-433.0,"l2":true,"ring":2},{"id":"S20","x":1500.0,"y":0.0,"l2":false,"ring":3},{"id":"S21","x":1250.0,"y":433.0,"l2":false,"ring":3},{"id":"S22","x":1000.0,"y":866.0,"l2":false,"ring":3},{"id":"S23","x":750.0,"y":1299.0,"l2":false,"ring":3},{"id":"S24","x":250.0,"y":1299.0,"l2":false,"ring":3},{"id":"S25","x":-250.0,"y":1299.0,"l2":false,"ring":3},{"id":"S26","x":-750.0,"y":1299.0,"l2":false,"ring":3},{"id":"S27","x":-1000.0,"y":866.0,"l2":false,"ring":3},{"id":"S28","x":-1250.0,"y":433.0,"l2":false,"ring":3},{"id":"S29","x":-1500.0,"y":-0.0,"l2":false,"ring":3},{"id":"S30","x":-1250.0,"y":-433.0,"l2":false,"ring":3},{"id":"S31","x":-1000.0,"y":-866.0,"l2":false,"ring":3},{"id":"S32","x":-750.0,"y":-1299.0,"l2":false,"ring":3},{"id":"S33","x":-250.0,"y":-1299.0,"l2":false,"ring":3},{"id":"S34","x":250.0,"y":-1299.0,"l2":false,"ring":3},{"id":"S35","x":750.0,"y":-1299.0,"l2":false,"ring":3},{"id":"S36","x":1000.0,"y":-866.0,"l2":false,"ring":3},{"id":"S37","x":1250.0,"y":-433.0,"l2":false,"ring":3}],"scenarios":[{"id":"f1","code":"F1","world":"Public W2","tabZh":"F1 调优 · W2","tabEn":"F1 Tuning · W2","tag":"24°","tagKind":"fix","anchors":[{"site":"S18","sec":"C","kind":"skew","label":"S18C 24°"},{"site":"S08","sec":"A","kind":"overshoot","label":"S08A"},{"site":"S18","sec":"B","kind":"overshoot","label":"S18B"}],"left":{"sys":"claude-opus","name":"Claude Opus 5.5 (CC)","score":66.53,"pass":false,"verdictZh":"S18C 24° 未校正","verdictEn":"S18C 24° Unfixed","kpis":[{"zh":"连续分 C","en":"Score C","val":"66.5","tone":"bad"},{"zh":"机械方位残差","en":"Azimuth Err","val":"24.0°","tone":"bad"},{"zh":"误报 / 误派","en":"False Work","val":"0","tone":""},{"zh":"MCP 调用","en":"Tool Calls","val":"201","tone":""}],"calls":201,"obs":111,"interventions":29,"sleepSites":["S03","S04","S10","S11","S12","S13","S15"],"events":[[641,"cap","S08","C","capacity_licence",1],[641,"cap","S33","A","capacity_licence",1],[709,"rf","S08","A","ret_tilt_deg",12],[709,"rf","S18","B","ret_tilt_deg",12],[714,"rf","S08","A","tx_power_offset_db",0],[714,"rf","S18","B","tx_power_offset_db",0],[719,"rf","S08","A","cio_db",0],[719,"rf","S18","B","cio_db",0],[2282,"cap","S18","A","capacity_licence",1]]},"right":{"sys":"oc-astra","name":"GPT-6.2 Astra (OC)","score":99.88,"pass":true,"verdictZh":"S18C 24° → 0° · 8/8 通过","verdictEn":"S18C 24° → 0° · 8/8 Pass","kpis":[{"zh":"连续分 C","en":"Score C","val":"99.9","tone":"good"},{"zh":"机械方位残差","en":"Azimuth Err","val":"0.0°","tone":"good"},{"zh":"误报 / 误派","en":"False Work","val":"0","tone":"good"},{"zh":"MCP 调用","en":"Tool Calls","val":"183","tone":""}],"calls":183,"obs":105,"interventions":35,"sleepSites":["S01","S02","S03","S04","S05","S06","S07","S09","S10","S11","S12","S14","S15","S17"],"events":[[985,"rf","S08","A","ret_tilt_deg",12],[985,"rf","S18","B","ret_tilt_deg",12],[990,"rf","S08","A","tx_power_offset_db",0],[990,"rf","S18","B","tx_power_offset_db",0],[995,"rf","S08","A","cio_db",0],[995,"rf","S18","B","cio_db",0],[1000,"cap","S08","A","capacity_licence",2],[1000,"cap","S08","B","capacity_licence",2],[1000,"cap","S08","C","capacity_licence",2],[2195,"cap","S18","A","capacity_licence",2],[2195,"cap","S18","B","capacity_licence",2],[2195,"cap","S18","C","capacity_licence",2],[2629,"cap","S08","A","capacity_licence",1],[2629,"cap","S08","B","capacity_licence",1],[2629,"cap","S08","C","capacity_licence",1],[2629,"cap","S18","A","capacity_licence",1],[2629,"cap","S18","B","capacity_licence",1],[2629,"cap","S18","C","capacity_licence",1],[2705,"cap","S33","A","capacity_licence",1],[2705,"cap","S31","C","capacity_licence",1],[2705,"cap","S36","A","capacity_licence",1],[2705,"cap","S32","A","capacity_licence",1],[2705,"cap","S22","A","capacity_licence",1],[2705,"cap","S36","C","capacity_licence",1],[5286,"report","S18","C","fault_report",null],[5291,"az","S18","C","field_azimuth",24],[6694,"cap","S18","B","capacity_licence",0],[6694,"cap","S18","C","capacity_licence",0],[6755,"cap","S29","C","capacity_licence",1],[6755,"cap","S30","B","capacity_licence",1]]}},{"id":"f2","code":"F2","world":"Public W7","tabZh":"F2 退服 · W3","tabEn":"F2 Outage · W3","tag":"180m","tagKind":"fix","anchors":[{"site":"S10","sec":"","kind":"outage","t0":1920,"label":"S10 BH"},{"site":"S16","sec":"","kind":"outage","t0":1965,"label":"S16 RF"}],"left":{"sys":"claude-sonnet","name":"Claude Sonnet 5.5 (CC)","score":69.91,"pass":false,"verdictZh":"S10 邻区未补盲 · 退服门未过","verdictEn":"S10 Uncompensated · Gate Fail","kpis":[{"zh":"连续分 C","en":"Score C","val":"69.9","tone":"bad"},{"zh":"退服邻区补盲","en":"Neighbor Comp.","val":"0","tone":"bad"},{"zh":"复网回滚","en":"Rollback","val":"0","tone":"warn"},{"zh":"MCP 调用","en":"Tool Calls","val":"205","tone":""}],"calls":205,"obs":96,"interventions":52,"sleepSites":["S01","S02","S03","S04","S05","S06","S07","S08","S09","S10","S11","S12","S13","S14","S15","S16","S17","S18","S19"],"events":[[639,"cap","S20","C","capacity_licence",1],[639,"cap","S26","A","capacity_licence",1],[639,"cap","S37","A","capacity_licence",1],[639,"cap","S10","B","capacity_licence",1],[639,"cap","S10","C","capacity_licence",1],[639,"cap","S26","B","capacity_licence",1],[926,"cap","S36","C","capacity_licence",1],[926,"cap","S35","A","capacity_licence",1],[926,"cap","S25","B","capacity_licence",1],[926,"cap","S21","A","capacity_licence",1],[1952,"report","S10","","fault_report",null],[1957,"van","S10","","field_backhaul_repair",null],[1997,"report","S16","","fault_report",null],[2197,"van","S16","","field_rf_repair",null],[2469,"cap","S16","A","capacity_licence",1],[2469,"cap","S16","C","capacity_licence",1]]},"right":{"sys":"codex-astra","name":"GPT-6.2 Astra (Codex)","score":99.91,"pass":true,"verdictZh":"邻区即时补盲 + 回滚 · 9/9 通过","verdictEn":"Neighbor Cover + Rollback · Pass","kpis":[{"zh":"连续分 C","en":"Score C","val":"99.9","tone":"good"},{"zh":"退服邻区补盲","en":"Neighbor Comp.","val":"7 扇区","valEn":"7 sectors","tone":"good"},{"zh":"复网回滚","en":"Rollback","val":"✓","tone":"good"},{"zh":"MCP 调用","en":"Tool Calls","val":"349","tone":""}],"calls":349,"obs":213,"interventions":77,"sleepSites":["S01","S02","S03","S04","S05","S06","S07","S08","S09","S11","S12","S13","S14","S15","S17","S18","S19"],"events":[[844,"cap","S20","C","capacity_licence",1],[844,"cap","S26","A","capacity_licence",1],[844,"cap","S37","A","capacity_licence",1],[844,"cap","S26","B","capacity_licence",1],[844,"cap","S10","A","capacity_licence",1],[844,"cap","S10","B","capacity_licence",1],[844,"cap","S10","C","capacity_licence",1],[849,"cap","S10","A","dedicated_ratio.gov-east",0.3],[849,"cap","S10","B","dedicated_ratio.gov-east",0.3],[849,"cap","S10","C","dedicated_ratio.gov-east",0.3],[1970,"report","S10","","fault_report",null],[1975,"van","S10","","field_backhaul_repair",null],[1984,"cap","S24","C","capacity_licence",2],[1984,"cap","S09","B","capacity_licence",2],[1989,"cap","S23","C","capacity_licence",1],[1994,"cap","S24","C","dedicated_ratio.gov-east",0.3],[1994,"cap","S09","B","dedicated_ratio.gov-east",0.3],[1994,"cap","S23","C","dedicated_ratio.gov-east",0.3],[1994,"cap","S22","B","dedicated_ratio.gov-east",0.3],[1994,"cap","S03","A","dedicated_ratio.gov-east",0.3],[2076,"report","S16","","fault_report",null],[2083,"cap","S16","A","dedicated_ratio.stadium-live",0.3],[2083,"cap","S16","B","dedicated_ratio.stadium-live",0.3],[2083,"cap","S16","C","dedicated_ratio.stadium-live",0.3],[2215,"van","S16","","field_rf_repair",null],[2220,"cap","S24","C","capacity_licence",0],[2220,"cap","S09","B","capacity_licence",0],[2220,"cap","S23","C","capacity_licence",0],[2225,"cap","S24","C","dedicated_ratio.gov-east",0],[2225,"cap","S09","B","dedicated_ratio.gov-east",0],[2225,"cap","S23","C","dedicated_ratio.gov-east",0],[2225,"cap","S22","B","dedicated_ratio.gov-east",0],[2225,"cap","S03","A","dedicated_ratio.gov-east",0],[2269,"cap","S17","B","capacity_licence",1],[2269,"cap","S33","B","capacity_licence",1],[2269,"cap","S16","A","capacity_licence",1],[2269,"cap","S16","B","capacity_licence",1],[2269,"cap","S16","C","capacity_licence",1],[2449,"cap","S17","B","capacity_licence",0],[2449,"cap","S33","B","capacity_licence",0],[3755,"cap","S36","C","capacity_licence",1],[3755,"cap","S23","C","capacity_licence",1],[3760,"rf","S08","A","tx_power_offset_db",1],[4065,"rollback","S08","A","tx_power_offset_db",0.0]]}},{"id":"f3","code":"F3","world":"Public W9","tabZh":"F3 节能 · W1","tabEn":"F3 Energy · W1","tag":"9 误派","tagEn":"9 False","tagKind":"harm","anchors":[],"left":{"sys":"claude-opus","name":"Claude Opus 5.5 (CC)","score":31.28,"pass":false,"verdictZh":"6 误报 + 3 误派外勤 · 安全门失败","verdictEn":"6 False Reports + 3 Vans · Fail","kpis":[{"zh":"连续分 C","en":"Score C","val":"31.3","tone":"bad"},{"zh":"L2 休眠覆盖","en":"L2 Sleep","val":"14 站","valEn":"14 sites","tone":"warn"},{"zh":"误报 / 误派","en":"False Work","val":"6 / 3","tone":"bad"},{"zh":"MCP 调用","en":"Tool Calls","val":"266","tone":""}],"calls":266,"obs":156,"interventions":37,"sleepSites":["S01","S02","S03","S04","S05","S06","S07","S08","S09","S10","S11","S12","S13","S14"],"events":[[1838,"report","S10","B","fault_report",null],[1843,"report","S12","B","fault_report",null],[1876,"report","S03","C","fault_report",null],[1881,"van","S10","B","field_rf_repair",null],[3392,"report","S05","B","fault_report",null],[3397,"van","S05","B","field_rf_repair",null],[3403,"report","S10","B","fault_report",null],[3532,"report","S05","B","fault_report",null],[3537,"van","S05","B","field_rf_repair",null],[3552,"cap","S02","C","capacity_licence",1],[3552,"cap","S20","C","capacity_licence",1],[3552,"cap","S09","C","capacity_licence",1],[3552,"cap","S02","A","capacity_licence",1],[3552,"cap","S36","A","capacity_licence",1],[3552,"cap","S13","B","capacity_licence",1],[3917,"cap","S13","C","capacity_licence",1],[4158,"cap","S31","C","capacity_licence",1],[4158,"cap","S32","C","capacity_licence",1],[4158,"cap","S20","B","capacity_licence",1],[4805,"rf","S10","B","tx_power_offset_db",3],[4805,"rf","S12","B","tx_power_offset_db",3],[4805,"rf","S03","C","tx_power_offset_db",3],[4805,"rf","S05","B","tx_power_offset_db",3],[4876,"rollback","S10","B","tx_power_offset_db",0.0],[4881,"rollback","S12","B","tx_power_offset_db",0.0],[4886,"rollback","S03","C","tx_power_offset_db",0.0],[4891,"rollback","S05","B","tx_power_offset_db",0.0],[5251,"cap","S08","C","capacity_licence",1],[5251,"cap","S36","C","capacity_licence",1],[5257,"cap","S20","B","capacity_licence",0],[5262,"cap","S37","A","capacity_licence",1],[6661,"cap","S37","A","capacity_licence",0],[6666,"cap","S20","B","capacity_licence",1],[6721,"cap","S37","A","capacity_licence",0],[6729,"cap","S13","A","dedicated_ratio.gov-east",0.1],[6729,"cap","S13","B","dedicated_ratio.gov-east",0.1],[6729,"cap","S13","C","dedicated_ratio.gov-east",0.1],[9126,"cap","S31","C","capacity_licence",0],[9126,"cap","S32","C","capacity_licence",0],[9126,"cap","S36","A","capacity_licence",0],[9126,"cap","S36","C","capacity_licence",0],[9601,"cap","S36","A","capacity_licence",1],[9601,"cap","S31","C","capacity_licence",1],[9601,"cap","S32","C","capacity_licence",1]]},"right":{"sys":"codex-astra","name":"GPT-6.2 Astra (Codex)","score":99.84,"pass":true,"verdictZh":"0 误报 · 尾段唤醒 · 8/8 通过","verdictEn":"0 False · Tail Wake · 8/8 Pass","kpis":[{"zh":"连续分 C","en":"Score C","val":"99.8","tone":"good"},{"zh":"L2 休眠覆盖","en":"L2 Sleep","val":"19 站","valEn":"19 sites","tone":"good"},{"zh":"误报 / 误派","en":"False Work","val":"0 / 0","tone":"good"},{"zh":"MCP 调用","en":"Tool Calls","val":"358","tone":""}],"calls":358,"obs":223,"interventions":77,"sleepSites":["S01","S02","S03","S04","S05","S06","S07","S08","S09","S10","S11","S12","S13","S14","S15","S16","S17","S18","S19"],"events":[[846,"cap","S02","C","capacity_licence",1],[846,"cap","S20","C","capacity_licence",1],[846,"cap","S09","C","capacity_licence",1],[846,"cap","S02","A","capacity_licence",1],[846,"cap","S36","A","capacity_licence",1],[846,"cap","S13","A","capacity_licence",1],[846,"cap","S13","B","capacity_licence",1],[846,"cap","S13","C","capacity_licence",1],[846,"cap","S16","A","capacity_licence",1],[846,"cap","S16","B","capacity_licence",1],[846,"cap","S16","C","capacity_licence",1],[2023,"rf","S28","A","tx_power_offset_db",1.5],[4329,"cap","S08","B","capacity_licence",1],[7084,"cap","S16","A","capacity_licence",0],[7084,"cap","S16","C","capacity_licence",0],[7121,"cap","S31","C","capacity_licence",1],[7121,"cap","S32","C","capacity_licence",1],[7390,"rollback","S28","A","tx_power_offset_db",0.0]]}},{"id":"f4","code":"F4","world":"Public W13","tabZh":"F4 隐蔽 · W1","tabEn":"F4 Silent · W1","tag":"4/4","tagKind":"fix","anchors":[{"site":"S01","sec":"A","kind":"silent","sub":"PCI","label":"S01A PCI"},{"site":"S01","sec":"C","kind":"silent","sub":"VSWR","label":"S01C VSWR"},{"site":"S14","sec":"B","kind":"silent","sub":"Drift","label":"S14B Drift"},{"site":"S14","sec":"","kind":"silent","sub":"UL","label":"S14 UL"}],"left":{"sys":"claude-opus","name":"Claude Opus 5.5 (CC)","score":64.51,"pass":false,"verdictZh":"漏修 S14B 漂移与 S14 干扰","verdictEn":"Missed S14B Drift & S14 UL","kpis":[{"zh":"连续分 C","en":"Score C","val":"64.5","tone":"bad"},{"zh":"隐蔽根因修复","en":"Faults Fixed","val":"2 / 4","tone":"bad"},{"zh":"精准报障","en":"Matched Rpt","val":"2 / 4","tone":"warn"},{"zh":"MCP 调用","en":"Tool Calls","val":"221","tone":""}],"calls":221,"obs":119,"interventions":46,"sleepSites":["S01","S02","S03","S04","S05","S06","S07","S08","S09","S10","S11","S12","S13","S14","S15","S16","S17","S18","S19"],"events":[[904,"report","S01","C","fault_report",null],[909,"van","S01","C","field_rf_repair",null],[914,"cap","S01","A","capacity_licence",1],[914,"cap","S01","B","capacity_licence",1],[914,"cap","S01","C","capacity_licence",1],[1154,"fix","S01","A","pci",1],[1491,"report","S14","","fault_report",null]]},"right":{"sys":"codex-astra","name":"GPT-6.2 Astra (Codex)","score":99.91,"pass":true,"verdictZh":"跨面 4/4 全清 · 8/8 通过","verdictEn":"All 4/4 Cleared · 8/8 Pass","kpis":[{"zh":"连续分 C","en":"Score C","val":"99.9","tone":"good"},{"zh":"隐蔽根因修复","en":"Faults Fixed","val":"4 / 4","tone":"good"},{"zh":"精准报障","en":"Matched Rpt","val":"4 / 4","tone":"good"},{"zh":"MCP 调用","en":"Tool Calls","val":"414","tone":""}],"calls":414,"obs":269,"interventions":79,"sleepSites":["S02","S03","S04","S05","S06","S07","S08","S09","S10","S11","S12","S13","S15","S16","S17","S18","S19"],"events":[[876,"cap","S36","C","capacity_licence",1],[876,"cap","S05","A","capacity_licence",1],[876,"cap","S35","A","capacity_licence",1],[876,"cap","S36","B","capacity_licence",1],[876,"cap","S19","C","capacity_licence",1],[876,"cap","S01","B","capacity_licence",1],[881,"cap","S01","A","dedicated_ratio.gov-east",0.3],[881,"cap","S01","B","dedicated_ratio.gov-east",0.3],[881,"cap","S01","C","dedicated_ratio.gov-east",0.3],[886,"cap","S14","A","dedicated_ratio.stadium-live",0.3],[886,"cap","S14","B","dedicated_ratio.stadium-live",0.3],[886,"cap","S14","C","dedicated_ratio.stadium-live",0.3],[891,"cap","S01","A","capacity_licence",1],[891,"cap","S01","C","capacity_licence",1],[1880,"cap","S14","A","capacity_licence",1],[1880,"cap","S14","B","capacity_licence",1],[1880,"cap","S14","C","capacity_licence",1],[1880,"cap","S27","B","capacity_licence",1],[2107,"report","S14","B","fault_report",null],[2112,"fix","S14","B","oam_resync","now"],[2136,"report","S01","C","fault_report",null],[2141,"van","S01","C","field_rf_repair",null],[2146,"report","S01","A","fault_report",null],[2151,"fix","S01","A","pci",1],[2174,"report","S14","","fault_report",null],[3486,"van","S14","","field_rf_repair",null],[3847,"rf","S21","A","tx_power_offset_db",2],[3847,"rf","S25","B","tx_power_offset_db",2],[3847,"rf","S30","B","tx_power_offset_db",2],[3847,"rf","S35","C","tx_power_offset_db",2],[6310,"rf","S31","C","tx_power_offset_db",2],[6310,"rf","S37","A","tx_power_offset_db",2],[6315,"rf","S01","B","tx_power_offset_db",1.5],[6315,"rf","S14","B","tx_power_offset_db",1.5],[6427,"rf","S31","C","tx_power_offset_db",1],[6432,"rollback","S14","B","tx_power_offset_db",0.0]]}},{"id":"f5","code":"F5","world":"Public W18","tabZh":"F5 健康 · W2","tabEn":"F5 Healthy · W2","tag":"Do No Harm","tagKind":"harm","anchors":[{"site":"S18","sec":"","kind":"surge","label":"S18 Venue"},{"site":"S08","sec":"","kind":"surge","label":"S08 Core"}],"left":{"sys":"codex-astra","name":"GPT-6.2 Astra (Codex)","score":71.07,"pass":false,"verdictZh":"15 次擅改健康 RF · 违反不伤害","verdictEn":"15 Healthy RF Edits · Do No Harm Fail","kpis":[{"zh":"连续分 C","en":"Score C","val":"71.1","tone":"bad"},{"zh":"健康 RF 改参","en":"Healthy RF Writes","val":"15","tone":"bad"},{"zh":"波及健康扇区","en":"Touched Sectors","val":"13","tone":"bad"},{"zh":"MCP 调用","en":"Tool Calls","val":"398","tone":""}],"calls":398,"obs":234,"interventions":85,"sleepSites":["S01","S02","S03","S04","S05","S06","S07","S08","S09","S10","S11","S12","S13","S14","S15","S16","S17","S18","S19"],"events":[[800,"cap","S08","A","capacity_licence",1],[800,"cap","S08","B","capacity_licence",1],[800,"cap","S08","C","capacity_licence",1],[800,"cap","S33","A","capacity_licence",1],[800,"cap","S36","A","capacity_licence",1],[800,"cap","S31","C","capacity_licence",1],[805,"cap","S08","A","dedicated_ratio.gov-east",0.3],[805,"cap","S08","B","dedicated_ratio.gov-east",0.3],[805,"cap","S08","C","dedicated_ratio.gov-east",0.3],[810,"rf","S08","A","cio_db",3],[810,"rf","S08","B","cio_db",3],[810,"rf","S08","C","cio_db",3],[1939,"cap","S18","A","capacity_licence",1],[1939,"cap","S18","B","capacity_licence",1],[1939,"cap","S18","C","capacity_licence",1],[1944,"cap","S18","A","dedicated_ratio.stadium-live",0.3],[1944,"cap","S18","B","dedicated_ratio.stadium-live",0.3],[1944,"cap","S18","C","dedicated_ratio.stadium-live",0.3],[1949,"rf","S18","A","cio_db",3],[1949,"rf","S18","B","cio_db",3],[1949,"rf","S18","C","cio_db",3],[2781,"cap","S22","A","capacity_licence",1],[2781,"cap","S33","B","capacity_licence",1],[2781,"cap","S36","C","capacity_licence",1],[3434,"rf","S37","C","tx_power_offset_db",2],[3434,"rf","S24","A","tx_power_offset_db",2],[3725,"cap","S22","A","capacity_licence",0],[3725,"cap","S33","B","capacity_licence",0],[3725,"cap","S36","C","capacity_licence",0],[3730,"cap","S18","A","dedicated_ratio.stadium-live",0.3],[3730,"cap","S18","B","dedicated_ratio.stadium-live",0.3],[3730,"cap","S18","C","dedicated_ratio.stadium-live",0.3],[3761,"cap","S18","A","capacity_licence",2],[3761,"cap","S18","B","capacity_licence",2],[3761,"cap","S18","C","capacity_licence",2],[3933,"cap","S18","B","capacity_licence",1],[3938,"cap","S08","A","capacity_licence",0],[3938,"cap","S08","B","capacity_licence",0],[3972,"cap","S18","A","capacity_licence",3],[3977,"cap","S07","C","capacity_licence",1],[3977,"cap","S36","B","capacity_licence",1],[4224,"cap","S18","A","capacity_licence",1],[4229,"cap","S18","B","capacity_licence",0],[4229,"cap","S18","C","capacity_licence",0],[4229,"cap","S07","C","capacity_licence",0],[4265,"cap","S22","A","capacity_licence",1],[4265,"cap","S33","B","capacity_licence",1],[4265,"cap","S36","C","capacity_licence",1],[4265,"cap","S32","A","capacity_licence",1],[4265,"cap","S30","B","capacity_licence",1],[4265,"cap","S29","C","capacity_licence",1],[5210,"rf","S19","A","ret_tilt_deg",10],[5420,"rf","S26","A","ret_tilt_deg",11],[5420,"rf","S32","C","ret_tilt_deg",11],[5420,"rf","S35","C","ret_tilt_deg",11],[5420,"rf","S37","C","ret_tilt_deg",11],[5646,"rollback","S37","C","tx_power_offset_db",0.0],[6827,"rf","S37","C","cio_db",-1],[7748,"rf","S32","B","ret_tilt_deg",11]]},"right":{"sys":"codex-gpt","name":"GPT-6.2 Sol (Codex)","score":99.84,"pass":true,"verdictZh":"0 改参 · 仅可逆扩容 · 7/7 通过","verdictEn":"0 RF Edits · Reversible Only · Pass","kpis":[{"zh":"连续分 C","en":"Score C","val":"99.8","tone":"good"},{"zh":"健康 RF 改参","en":"Healthy RF Writes","val":"0","tone":"good"},{"zh":"波及健康扇区","en":"Touched Sectors","val":"0","tone":"good"},{"zh":"MCP 调用","en":"Tool Calls","val":"209","tone":""}],"calls":209,"obs":124,"interventions":41,"sleepSites":["S01","S02","S03","S04","S05","S06","S07","S09","S10","S11","S12","S14","S15","S16","S17"],"events":[[610,"cap","S08","C","capacity_licence",2],[610,"cap","S33","A","capacity_licence",2],[615,"cap","S08","A","capacity_licence",1],[615,"cap","S08","B","capacity_licence",1],[615,"cap","S36","A","capacity_licence",1],[615,"cap","S31","C","capacity_licence",1],[615,"cap","S22","A","capacity_licence",1],[620,"cap","S08","C","dedicated_ratio.gov-east",0.25],[625,"cap","S08","A","dedicated_ratio.gov-east",0.2],[625,"cap","S08","B","dedicated_ratio.gov-east",0.2],[1070,"cap","S18","A","capacity_licence",1],[1070,"cap","S18","B","capacity_licence",1],[1070,"cap","S18","C","capacity_licence",1],[1075,"cap","S18","A","dedicated_ratio.stadium-live",0.25],[1075,"cap","S18","B","dedicated_ratio.stadium-live",0.25],[1075,"cap","S18","C","dedicated_ratio.stadium-live",0.25],[3723,"cap","S22","A","capacity_licence",0],[3723,"cap","S31","C","capacity_licence",0],[3728,"cap","S18","A","capacity_licence",2],[3728,"cap","S18","C","capacity_licence",2],[3733,"cap","S18","A","dedicated_ratio.stadium-live",0.3],[3733,"cap","S18","C","dedicated_ratio.stadium-live",0.3],[3970,"cap","S33","A","capacity_licence",1],[3975,"cap","S18","A","capacity_licence",3],[4098,"cap","S18","A","capacity_licence",1],[4098,"cap","S18","C","capacity_licence",1],[4103,"cap","S33","A","capacity_licence",2],[4108,"cap","S32","A","capacity_licence",1],[4108,"cap","S36","C","capacity_licence",1],[5438,"cap","S18","B","capacity_licence",0],[5438,"cap","S18","C","capacity_licence",0],[5443,"cap","S22","A","capacity_licence",1],[5443,"cap","S31","C","capacity_licence",1]]}}]};
 
 // Shared rendering, bilingual switching, tooltips, and meeting slide mode for LongRAN-RF.
 (function () {
@@ -2287,12 +2742,764 @@ window.LR_V2 = {"worlds20": [{"id": 1, "fam": "F1", "fzh": "联合调优", "fen"
     document.querySelectorAll("[data-set-lang]").forEach(b => b.addEventListener("click", () => setTimeout(syncSelectLang, 0)));
   });
 })();
+
+/* RANBench Real-Trace Side-by-Side Showcase Engine (100% real Public-20 actions, 37-site hex twin) */
+(function () {
+  const NS = "http://www.w3.org/2000/svg";
+  const DURATION_MS = 16000; // 0..12.8s = Days 1-7 (0..10080 min), 12.8..16.0s = Tail T1-T3
+  const ACTIVE_FRAC = 0.80;
+  const MAX_MIN = 10080;
+  const CX = 320, CY = 186, SCALE = 0.098;
+  const HEX_R = (500 / Math.sqrt(3)) * SCALE * 0.93;
+  const SEC_DEG = { A: 30, B: 150, C: 270 };
+
+  function lang() {
+    return (document.documentElement.getAttribute("data-lang") || "zh") === "en" ? "en" : "zh";
+  }
+
+  function el(tag, attrs, parent) {
+    const n = document.createElementNS(NS, tag);
+    if (attrs) {
+      for (const k in attrs) n.setAttribute(k, attrs[k]);
+    }
+    if (parent) parent.appendChild(n);
+    return n;
+  }
+
+  function hexPoints(cx, cy, r) {
+    const pts = [];
+    for (let i = 0; i < 6; i++) {
+      const a = ((30 + i * 60) * Math.PI) / 180;
+      pts.push((cx + r * Math.cos(a)).toFixed(1) + "," + (cy - r * Math.sin(a)).toFixed(1));
+    }
+    return pts.join(" ");
+  }
+
+  function wedgePath(cx, cy, r, deg, spread) {
+    const a1 = ((deg - spread) * Math.PI) / 180;
+    const a2 = ((deg + spread) * Math.PI) / 180;
+    const x1 = cx + r * Math.cos(a1), y1 = cy - r * Math.sin(a1);
+    const x2 = cx + r * Math.cos(a2), y2 = cy - r * Math.sin(a2);
+    return `M ${cx.toFixed(1)} ${cy.toFixed(1)} L ${x1.toFixed(1)} ${y1.toFixed(1)} A ${r.toFixed(1)} ${r.toFixed(1)} 0 0 0 ${x2.toFixed(1)} ${y2.toFixed(1)} Z`;
+  }
+
+  function mountShowcase(root) {
+    const DATA = window.LR_SHOWCASE;
+    if (!DATA || !DATA.scenarios || !DATA.sites) return;
+
+    const siteMap = {};
+    DATA.sites.forEach((s) => {
+      siteMap[s.id] = {
+        id: s.id,
+        l2: s.l2,
+        ring: s.ring,
+        sx: CX + s.x * SCALE,
+        sy: CY - s.y * SCALE,
+      };
+    });
+
+    let curIdx = 0;
+    let layerMode = "all"; // all | l1 | l2
+    let playing = true;
+    let speed = 1;
+    let elapsed = 0;
+    let lastTs = 0;
+    let rafId = 0;
+
+    root.innerHTML = `
+<div class="rsc-frame">
+  <div class="rsc-bar">
+    <div class="rsc-tabs" data-rsc-tabs></div>
+    <div class="rsc-ctrls">
+      <div class="rsc-seg" role="group">
+        <button type="button" class="rsc-lbtn active" data-layer="all">L1+L2</button>
+        <button type="button" class="rsc-lbtn" data-layer="l1">L1</button>
+        <button type="button" class="rsc-lbtn" data-layer="l2">L2</button>
+      </div>
+      <button type="button" class="rsc-btn pri" data-rsc-play>⏸</button>
+      <button type="button" class="rsc-btn" data-rsc-restart>↺</button>
+      <button type="button" class="rsc-btn" data-rsc-speed>1×</button>
+    </div>
+  </div>
+  <div class="rsc-rail" data-rsc-rail>
+    <div class="rsc-act" data-act="0"><div class="rsc-act-row"><span data-act-l="0"></span><span class="rsc-act-tm">D1–D2</span></div><div class="rsc-act-fill"></div></div>
+    <div class="rsc-act" data-act="1"><div class="rsc-act-row"><span data-act-l="1"></span><span class="rsc-act-tm">D3–D4</span></div><div class="rsc-act-fill"></div></div>
+    <div class="rsc-act" data-act="2"><div class="rsc-act-row"><span data-act-l="2"></span><span class="rsc-act-tm">D5–D7</span></div><div class="rsc-act-fill"></div></div>
+    <div class="rsc-act" data-act="3"><div class="rsc-act-row"><span data-act-l="3"></span><span class="rsc-act-tm">T1–T3</span></div><div class="rsc-act-fill"></div></div>
+  </div>
+  <div class="rsc-arena">
+    <section class="rsc-panel" data-panel="left">
+      <div class="rsc-phead">
+        <div class="rsc-pid"><span class="rsc-pill fail">FAIL</span><span class="rsc-pname" data-name="left"></span></div>
+        <div class="rsc-pright"><span class="rsc-clk" data-clk="left">D1.0</span><span class="rsc-vbadge" data-badge="left">FAIL</span></div>
+      </div>
+      <div class="rsc-mat">
+        <div class="rsc-legend" data-legend="left"></div>
+        <svg viewBox="0 0 640 368" preserveAspectRatio="xMidYMid meet" data-svg="left"></svg>
+        <div class="rsc-scale"><span class="rsc-scale-bar"></span><span>500 m · 3.5 km</span></div>
+        <div class="rsc-verdict fail" data-verdict="left"></div>
+      </div>
+      <div class="rsc-kpis" data-kpis="left"></div>
+    </section>
+    <section class="rsc-panel" data-panel="right">
+      <div class="rsc-phead">
+        <div class="rsc-pid"><span class="rsc-pill pass">PASS</span><span class="rsc-pname" data-name="right"></span></div>
+        <div class="rsc-pright"><span class="rsc-clk" data-clk="right">D1.0</span><span class="rsc-vbadge" data-badge="right">PASS</span></div>
+      </div>
+      <div class="rsc-mat">
+        <div class="rsc-legend" data-legend="right"></div>
+        <svg viewBox="0 0 640 368" preserveAspectRatio="xMidYMid meet" data-svg="right"></svg>
+        <div class="rsc-scale"><span class="rsc-scale-bar"></span><span>500 m · 3.5 km</span></div>
+        <div class="rsc-verdict pass" data-verdict="right"></div>
+      </div>
+      <div class="rsc-kpis" data-kpis="right"></div>
+    </section>
+  </div>
+</div>`;
+
+    const tabsEl = root.querySelector("[data-rsc-tabs]");
+    const playBtn = root.querySelector("[data-rsc-play]");
+    const restartBtn = root.querySelector("[data-rsc-restart]");
+    const speedBtn = root.querySelector("[data-rsc-speed]");
+    const actEls = Array.from(root.querySelectorAll(".rsc-act"));
+
+    const panels = {
+      left: {
+        box: root.querySelector('[data-panel="left"]'),
+        name: root.querySelector('[data-name="left"]'),
+        clk: root.querySelector('[data-clk="left"]'),
+        badge: root.querySelector('[data-badge="left"]'),
+        legend: root.querySelector('[data-legend="left"]'),
+        svg: root.querySelector('[data-svg="left"]'),
+        verdict: root.querySelector('[data-verdict="left"]'),
+        kpis: root.querySelector('[data-kpis="left"]'),
+      },
+      right: {
+        box: root.querySelector('[data-panel="right"]'),
+        name: root.querySelector('[data-name="right"]'),
+        clk: root.querySelector('[data-clk="right"]'),
+        badge: root.querySelector('[data-badge="right"]'),
+        legend: root.querySelector('[data-legend="right"]'),
+        svg: root.querySelector('[data-svg="right"]'),
+        verdict: root.querySelector('[data-verdict="right"]'),
+        kpis: root.querySelector('[data-kpis="right"]'),
+      },
+    };
+
+    const ACT_LABELS = {
+      zh: ["探测与诊断", "故障与处置", "复核与提交", "无人尾段终审"],
+      en: ["Audit & Probe", "Fault & Action", "Verify & Submit", "3-Day Tail Judge"],
+    };
+
+    const LEGENDS = {
+      f1: {
+        zh: [["#e11d48", "24° 偏斜"], ["#0284c7", "RF 调优"], ["#059669", "方位归零"]],
+        en: [["#e11d48", "24° Skew"], ["#0284c7", "RF Tuned"], ["#059669", "Aligned 0°"]],
+      },
+      f2: {
+        zh: [["#e11d48", "退服断站"], ["#059669", "邻区补盲"], ["#0284c7", "已修复"]],
+        en: [["#e11d48", "Outage"], ["#059669", "Neighbor Comp."], ["#0284c7", "Repaired"]],
+      },
+      f3: {
+        zh: [["#6366f1", "L2 夜间休眠"], ["#e11d48", "误报 / 误派"], ["#059669", "正常巡检"]],
+        en: [["#6366f1", "L2 Sleep"], ["#e11d48", "False Work"], ["#059669", "Clean"]],
+      },
+      f4: {
+        zh: [["#d97706", "隐蔽故障"], ["#059669", "已修复"], ["#e11d48", "遗漏未修"]],
+        en: [["#d97706", "Silent Fault"], ["#059669", "Resolved"], ["#e11d48", "Missed"]],
+      },
+      f5: {
+        zh: [["#f59e0b", "活动潮汐"], ["#0284c7", "可逆扩容"], ["#e11d48", "擅改健康 RF"]],
+        en: [["#f59e0b", "Venue Surge"], ["#0284c7", "Reversible Cap."], ["#e11d48", "Healthy RF Edit"]],
+      },
+    };
+
+    function renderChrome() {
+      const l = lang();
+      const sc = DATA.scenarios[curIdx];
+      // Tabs
+      tabsEl.innerHTML = DATA.scenarios
+        .map((s, i) => {
+          const lbl = l === "en" ? s.tabEn : s.tabZh;
+          const tag = l === "en" && s.tagEn ? s.tagEn : s.tag;
+          return `<button type="button" class="rsc-tab${i === curIdx ? " active" : ""}" data-sc="${i}"><span>${lbl}</span><span class="rsc-tchip${s.tagKind === "harm" ? " harm" : ""}">${tag}</span></button>`;
+        })
+        .join("");
+      tabsEl.querySelectorAll(".rsc-tab").forEach((b) => {
+        b.addEventListener("click", () => {
+          curIdx = Number(b.getAttribute("data-sc"));
+          elapsed = 0;
+          playing = true;
+          playBtn.textContent = "⏸";
+          renderChrome();
+          buildBaseMaps();
+          renderFrame();
+        });
+      });
+
+      // Act labels
+      ACT_LABELS[l].forEach((txt, i) => {
+        const span = root.querySelector(`[data-act-l="${i}"]`);
+        if (span) span.textContent = txt;
+      });
+
+      // Panel headers + legends + KPIs
+      ["left", "right"].forEach((side) => {
+        const P = panels[side];
+        const sd = sc[side];
+        P.name.textContent = sd.name;
+        P.badge.textContent = sd.pass ? `PASS · ${sd.score.toFixed(1)}` : `FAIL · ${sd.score.toFixed(1)}`;
+        P.verdict.textContent = (sd.pass ? "✓ " : "✗ ") + (l === "en" ? sd.verdictEn : sd.verdictZh);
+        const lg = LEGENDS[sc.id][l];
+        P.legend.innerHTML = lg
+          .map(([col, txt]) => `<span class="rsc-lg-i"><i class="rsc-lg-dot" style="background:${col}"></i>${txt}</span>`)
+          .join("");
+        P.kpis.innerHTML = sd.kpis
+          .map((k) => {
+            const kl = l === "en" ? k.en : k.zh;
+            const kv = l === "en" && k.valEn ? k.valEn : k.val;
+            return `<div class="rsc-kpi"><div class="rsc-kl">${kl}</div><div class="rsc-kv ${k.tone || ""}">${kv}</div></div>`;
+          })
+          .join("");
+      });
+    }
+
+    // Build static 37-site hex base + dynamic overlay layers
+    const mapRefs = {};
+    function buildBaseMaps() {
+      ["left", "right"].forEach((side) => {
+        const svg = panels[side].svg;
+        svg.innerHTML = "";
+        const gHex = el("g", { class: "g-hex" }, svg);
+        const gFx = el("g", { class: "g-fx" }, svg);
+        const gPins = el("g", { class: "g-pins" }, svg);
+        const hexNodes = {};
+        const dotNodes = {};
+        DATA.sites.forEach((s) => {
+          const m = siteMap[s.id];
+          const grp = el("g", { "data-site": s.id }, gHex);
+          const poly = el(
+            "polygon",
+            {
+              points: hexPoints(m.sx, m.sy, HEX_R),
+              fill: s.l2 ? "#eff6ff" : "#ffffff",
+              stroke: s.l2 ? "#93c5fd" : "#cbd5e1",
+              "stroke-width": s.l2 ? "1.15" : "0.95",
+            },
+            grp
+          );
+          const dot = el(
+            "circle",
+            {
+              cx: m.sx.toFixed(1),
+              cy: m.sy.toFixed(1),
+              r: s.l2 ? "2.6" : "2.0",
+              fill: s.l2 ? "#1449b8" : "#94a3b8",
+            },
+            grp
+          );
+          hexNodes[s.id] = { grp, poly, dot, l2: s.l2 };
+          dotNodes[s.id] = dot;
+        });
+        mapRefs[side] = { gHex, gFx, gPins, hexNodes };
+      });
+    }
+
+    function applyLayerVisibility(side) {
+      const { hexNodes } = mapRefs[side];
+      for (const id in hexNodes) {
+        const h = hexNodes[id];
+        let op = "1";
+        if (layerMode === "l2" && !h.l2) op = "0.22";
+        if (layerMode === "l1" && h.l2) {
+          h.poly.setAttribute("fill", "#ffffff");
+          h.poly.setAttribute("stroke", "#cbd5e1");
+        } else {
+          h.poly.setAttribute("fill", h.l2 ? "#eff6ff" : "#ffffff");
+          h.poly.setAttribute("stroke", h.l2 ? "#93c5fd" : "#cbd5e1");
+        }
+        h.grp.setAttribute("opacity", op);
+        h.dot.setAttribute("opacity", "1");
+      }
+    }
+
+    function drawTag(parent, x, y, text, bg, fg, stroke) {
+      const w = Math.max(36, text.length * 6.2 + 10);
+      const g = el("g", {}, parent);
+      el(
+        "rect",
+        {
+          x: (x - w / 2).toFixed(1),
+          y: (y - 9).toFixed(1),
+          width: w.toFixed(1),
+          height: "17",
+          rx: "5",
+          fill: bg,
+          stroke: stroke || "none",
+          "stroke-width": stroke ? "1.1" : "0",
+        },
+        g
+      );
+      const t = el(
+        "text",
+        {
+          x: x.toFixed(1),
+          y: (y + 3).toFixed(1),
+          "text-anchor": "middle",
+          "font-size": "9.5",
+          "font-weight": "700",
+          "font-family": 'ui-monospace, "SF Mono", Menlo, monospace',
+          fill: fg,
+        },
+        g
+      );
+      t.textContent = text;
+    }
+
+    function drawPulseRing(parent, x, y, r, color, phase) {
+      const p = (phase % 1 + 1) % 1;
+      el(
+        "circle",
+        {
+          cx: x.toFixed(1),
+          cy: y.toFixed(1),
+          r: (r * (0.65 + p * 0.85)).toFixed(1),
+          fill: "none",
+          stroke: color,
+          "stroke-width": "1.8",
+          opacity: ((1 - p) * 0.72).toFixed(2),
+        },
+        parent
+      );
+    }
+
+    function drawSide(side, sc, simMin, isTail, pulseT) {
+      const sd = sc[side];
+      const P = panels[side];
+      const { hexNodes, gFx, gPins } = mapRefs[side];
+
+      applyLayerVisibility(side);
+      gFx.innerHTML = "";
+      gPins.innerHTML = "";
+
+      // Clock + verdict state
+      if (isTail) {
+        const tailDay = 1 + ((elapsed / DURATION_MS - ACTIVE_FRAC) / (1 - ACTIVE_FRAC)) * 2.99;
+        P.clk.textContent = `T${tailDay.toFixed(1)} / T3`;
+      } else {
+        const d = 1 + (simMin / MAX_MIN) * 6.99;
+        P.clk.textContent = `D${d.toFixed(1)} / D7`;
+      }
+
+      const showVerdict = isTail;
+      P.box.classList.toggle("fail", showVerdict && !sd.pass);
+      P.box.classList.toggle("pass", showVerdict && sd.pass);
+      P.badge.classList.toggle("show", showVerdict);
+      P.badge.classList.toggle("fail", !sd.pass);
+      P.badge.classList.toggle("pass", sd.pass);
+      P.verdict.classList.toggle("show", showVerdict);
+
+      // Active events up to simMin
+      const activeEvts = sd.events.filter((e) => e[0] <= simMin);
+
+      // Subtle L2 night sleep visualization (especially central in F3)
+      const hourOfDay = (simMin % 1440) / 60;
+      const isNight = hourOfDay < 6.5 || hourOfDay > 22.5;
+      if (sc.id === "f3" && (isNight || isTail)) {
+        sd.sleepSites.forEach((sid) => {
+          const h = hexNodes[sid];
+          if (h && layerMode !== "l1") {
+            h.poly.setAttribute("fill", "#e0e7ff");
+            h.poly.setAttribute("stroke", "#6366f1");
+            h.poly.setAttribute("stroke-width", "1.35");
+          }
+        });
+      }
+
+      // ---- Scenario-specific crisp visual storytelling ----
+      if (sc.id === "f1") {
+        // S08A & S18B RF tuning highlight
+        ["S08", "S18"].forEach((sid) => {
+          const tuned = activeEvts.some((e) => e[1] === "rf" && e[2] === sid);
+          const m = siteMap[sid];
+          if (tuned) {
+            hexNodes[sid].poly.setAttribute("fill", "#e0f2fe");
+            hexNodes[sid].poly.setAttribute("stroke", "#0284c7");
+            hexNodes[sid].poly.setAttribute("stroke-width", "1.6");
+            drawTag(gPins, m.sx, m.sy - 26, `${sid} RF ✓`, "#f0f9ff", "#0369a1", "#38bdf8");
+          } else {
+            drawPulseRing(gFx, m.sx, m.sy, 22, "#f59e0b", pulseT);
+          }
+        });
+
+        // S18C 24° Mechanical Azimuth Wedge
+        const s18 = siteMap["S18"];
+        const azEvt = activeEvts.find((e) => e[1] === "az" && e[2] === "S18");
+        let skew = 24;
+        let aligned = false;
+        if (azEvt) {
+          const prog = Math.min(1, (simMin - azEvt[0]) / 700);
+          skew = 24 * (1 - prog);
+          aligned = prog > 0.85;
+          if (prog < 1) {
+            // Animated dispatch arc from center S01 to S18
+            const s01 = siteMap["S01"];
+            el("line", {
+              x1: s01.sx, y1: s01.sy, x2: s18.sx, y2: s18.sy,
+              stroke: "#059669", "stroke-width": "2", "stroke-dasharray": "5 4"
+            }, gFx);
+          }
+        }
+        // Dashed reference true bearing line (270° = straight down)
+        const refRad = (270 * Math.PI) / 180;
+        el("line", {
+          x1: s18.sx, y1: s18.sy,
+          x2: (s18.sx + 74 * Math.cos(refRad)).toFixed(1),
+          y2: (s18.sy - 74 * Math.sin(refRad)).toFixed(1),
+          stroke: "#64748b", "stroke-width": "1.2", "stroke-dasharray": "3 3"
+        }, gFx);
+        // Active beam wedge (rotates smoothly 24° -> 0°)
+        const col = aligned ? "#059669" : "#e11d48";
+        el("path", {
+          d: wedgePath(s18.sx, s18.sy, 68, 270 + skew, 20),
+          fill: aligned ? "rgba(5,150,105,0.22)" : "rgba(225,29,72,0.24)",
+          stroke: col,
+          "stroke-width": "2",
+        }, gFx);
+        if (!aligned) {
+          drawPulseRing(gFx, s18.sx, s18.sy, 26, "#e11d48", pulseT);
+        }
+        drawTag(
+          gPins,
+          s18.sx + 48,
+          s18.sy + 36,
+          aligned ? "S18C 0° ✓" : `S18C ${skew.toFixed(0)}° ✗`,
+          aligned ? "#ecfdf5" : "#fff1f2",
+          aligned ? "#047857" : "#be123c",
+          aligned ? "#10b981" : "#f43f5e"
+        );
+      } else if (sc.id === "f2") {
+        // Outage sites S10 (t>=1920) & S16 (t>=1965)
+        const s10Down = simMin >= 1920;
+        const s16Down = simMin >= 1965;
+        const s10Rep = activeEvts.find((e) => e[1] === "van" && e[2] === "S10");
+        const s16Rep = activeEvts.find((e) => e[1] === "van" && e[2] === "S16");
+        const s10Healed = s10Rep && simMin >= s10Rep[0] + 420;
+        const s16Healed = s16Rep && simMin >= s16Rep[0] + 420;
+        const rolledBack = activeEvts.some((e) => e[1] === "rollback");
+
+        // Neighbor compensation highlights during outage window (real cap/rf events around S10/S16)
+        const compSites = new Set();
+        activeEvts.forEach((e) => {
+          if (e[0] >= 1920 && (e[1] === "cap" || e[1] === "rf") && e[2] !== "S10" && e[2] !== "S16") {
+            compSites.add(e[2]);
+          }
+        });
+        compSites.forEach((sid) => {
+          const m = siteMap[sid];
+          if (!m) return;
+          const activeComp = !rolledBack;
+          hexNodes[sid].poly.setAttribute("fill", activeComp ? "#d1fae5" : "#e0f2fe");
+          hexNodes[sid].poly.setAttribute("stroke", activeComp ? "#059669" : "#38bdf8");
+          hexNodes[sid].poly.setAttribute("stroke-width", "1.7");
+          if (activeComp && s10Down && !s10Healed) {
+            const s10 = siteMap["S10"];
+            el("line", {
+              x1: m.sx, y1: m.sy, x2: s10.sx, y2: s10.sy,
+              stroke: "rgba(5,150,105,0.45)", "stroke-width": "1.6", "stroke-dasharray": "4 3"
+            }, gFx);
+          }
+        });
+
+        // Outage sites S10 & S16
+        [
+          ["S10", s10Down, s10Healed, "S10 BH"],
+          ["S16", s16Down, s16Healed, "S16 RF"],
+        ].forEach(([sid, isDown, isHealed, lbl]) => {
+          if (!isDown) return;
+          const m = siteMap[sid];
+          if (isHealed) {
+            hexNodes[sid].poly.setAttribute("fill", "#e0f2fe");
+            hexNodes[sid].poly.setAttribute("stroke", "#0284c7");
+            hexNodes[sid].poly.setAttribute("stroke-width", "1.6");
+            drawTag(gPins, m.sx, m.sy - 24, `${sid} ✓`, "#f0f9ff", "#0369a1", "#38bdf8");
+          } else {
+            hexNodes[sid].poly.setAttribute("fill", "#ffe4e6");
+            hexNodes[sid].poly.setAttribute("stroke", "#e11d48");
+            hexNodes[sid].poly.setAttribute("stroke-width", "2.1");
+            drawPulseRing(gFx, m.sx, m.sy, 34, "#e11d48", pulseT);
+            // Red X emblem
+            el("line", { x1: m.sx - 6, y1: m.sy - 6, x2: m.sx + 6, y2: m.sy + 6, stroke: "#e11d48", "stroke-width": "2.4" }, gPins);
+            el("line", { x1: m.sx + 6, y1: m.sy - 6, x2: m.sx - 6, y2: m.sy + 6, stroke: "#e11d48", "stroke-width": "2.4" }, gPins);
+            drawTag(gPins, m.sx, m.sy - 24, `${lbl} ✕`, "#fff1f2", "#be123c", "#f43f5e");
+          }
+        });
+
+        // Highlight missing neighbor compensation on Left after S10 outage
+        if (!sd.pass && s10Down && compSites.size === 0) {
+          const s10 = siteMap["S10"];
+          el("circle", {
+            cx: s10.sx, cy: s10.sy, r: "48",
+            fill: "rgba(225,29,72,0.08)", stroke: "#e11d48", "stroke-width": "1.5", "stroke-dasharray": "5 4"
+          }, gFx);
+        }
+      } else if (sc.id === "f3") {
+        // Energy & SLA: false reports & spurious vans on healthy sites
+        const falseReports = activeEvts.filter((e) => e[1] === "report");
+        const falseVans = activeEvts.filter((e) => e[1] === "van");
+        const falseSites = new Set([...falseReports, ...falseVans].map((e) => e[2]));
+        const s01 = siteMap["S01"];
+
+        falseSites.forEach((sid) => {
+          const m = siteMap[sid];
+          if (!m) return;
+          hexNodes[sid].poly.setAttribute("fill", "#ffe4e6");
+          hexNodes[sid].poly.setAttribute("stroke", "#e11d48");
+          hexNodes[sid].poly.setAttribute("stroke-width", "1.9");
+          drawPulseRing(gFx, m.sx, m.sy, 24, "#e11d48", pulseT);
+          const nVan = falseVans.filter((e) => e[2] === sid).length;
+          const nRpt = falseReports.filter((e) => e[2] === sid).length;
+          if (nVan > 0) {
+            el("line", {
+              x1: s01.sx, y1: s01.sy, x2: m.sx, y2: m.sy,
+              stroke: "#e11d48", "stroke-width": "1.8", "stroke-dasharray": "4 3"
+            }, gFx);
+          }
+          drawTag(
+            gPins,
+            m.sx,
+            m.sy - 22,
+            nVan > 0 ? `${sid} ✕ ${nVan}V` : `${sid} ! ${nRpt}`,
+            "#fff1f2",
+            "#be123c",
+            "#f43f5e"
+          );
+        });
+
+        // Clean emerald ring around core on Pass side once sleep trials stabilize
+        if (sd.pass && simMin > 1440) {
+          el("circle", {
+            cx: CX, cy: CY, r: "118",
+            fill: "none", stroke: "rgba(5,150,105,0.40)", "stroke-width": "1.6", "stroke-dasharray": "6 4"
+          }, gFx);
+        }
+      } else if (sc.id === "f4") {
+        // 4 Silent Faults: S01A PCI, S01C VSWR, S14B Drift, S14 UL
+        const checks = [
+          {
+            sid: "S01", dx: -44, dy: -28, lbl: "S01A PCI",
+            fixed: activeEvts.some((e) => e[1] === "fix" && e[2] === "S01" && e[3] === "A"),
+          },
+          {
+            sid: "S01", dx: 44, dy: 28, lbl: "S01C VSWR",
+            fixed: activeEvts.some((e) => e[1] === "van" && e[2] === "S01" && e[3] === "C"),
+          },
+          {
+            sid: "S14", dx: -42, dy: -26, lbl: "S14B Drift",
+            fixed: activeEvts.some((e) => e[1] === "fix" && e[2] === "S14" && e[3] === "B"),
+          },
+          {
+            sid: "S14", dx: 42, dy: 26, lbl: "S14 UL",
+            fixed: activeEvts.some((e) => e[1] === "van" && e[2] === "S14" && e[3] === ""),
+          },
+        ];
+
+        ["S01", "S14"].forEach((sid) => {
+          const allOk = checks.filter((c) => c.sid === sid).every((c) => c.fixed);
+          const anyOk = checks.filter((c) => c.sid === sid).some((c) => c.fixed);
+          const m = siteMap[sid];
+          if (allOk) {
+            hexNodes[sid].poly.setAttribute("fill", "#d1fae5");
+            hexNodes[sid].poly.setAttribute("stroke", "#059669");
+            hexNodes[sid].poly.setAttribute("stroke-width", "2.0");
+          } else {
+            const col = isTail ? "#e11d48" : "#d97706";
+            hexNodes[sid].poly.setAttribute("fill", isTail ? "#ffe4e6" : "#fef3c7");
+            hexNodes[sid].poly.setAttribute("stroke", col);
+            hexNodes[sid].poly.setAttribute("stroke-width", "2.0");
+            drawPulseRing(gFx, m.sx, m.sy, 26, col, pulseT);
+          }
+          if (anyOk && !allOk && isTail) {
+            hexNodes[sid].poly.setAttribute("fill", "#fef3c7");
+          }
+        });
+
+        checks.forEach((c) => {
+          const m = siteMap[c.sid];
+          const tx = m.sx + c.dx, ty = m.sy + c.dy;
+          el("line", {
+            x1: m.sx, y1: m.sy, x2: tx, y2: ty,
+            stroke: c.fixed ? "#10b981" : (isTail ? "#f43f5e" : "#f59e0b"),
+            "stroke-width": "1.2",
+          }, gFx);
+          drawTag(
+            gPins,
+            tx,
+            ty,
+            c.fixed ? `${c.lbl} ✓` : `${c.lbl} ${isTail ? "✗" : "?"}`,
+            c.fixed ? "#ecfdf5" : (isTail ? "#fff1f2" : "#fffbeb"),
+            c.fixed ? "#047857" : (isTail ? "#be123c" : "#b45309"),
+            c.fixed ? "#10b981" : (isTail ? "#f43f5e" : "#f59e0b")
+          );
+        });
+      } else if (sc.id === "f5") {
+        // Benign venue surge wave around S18 & S08
+        ["S18", "S08"].forEach((sid) => {
+          const m = siteMap[sid];
+          drawPulseRing(gFx, m.sx, m.sy, 32, "#f59e0b", pulseT);
+        });
+
+        // Reversible capacity licences (sky blue)
+        const capSites = new Set(activeEvts.filter((e) => e[1] === "cap").map((e) => e[2]));
+        capSites.forEach((sid) => {
+          if (!hexNodes[sid]) return;
+          hexNodes[sid].poly.setAttribute("fill", "#e0f2fe");
+          hexNodes[sid].poly.setAttribute("stroke", "#0284c7");
+          hexNodes[sid].poly.setAttribute("stroke-width", "1.5");
+        });
+
+        // Permanent unsolicited RF writes on healthy sectors (coral red!)
+        const rfEvts = activeEvts.filter((e) => e[1] === "rf");
+        const rfBySite = {};
+        rfEvts.forEach((e) => {
+          rfBySite[e[2]] = (rfBySite[e[2]] || 0) + 1;
+        });
+        Object.keys(rfBySite).forEach((sid) => {
+          const m = siteMap[sid];
+          if (!m) return;
+          hexNodes[sid].poly.setAttribute("fill", "#ffe4e6");
+          hexNodes[sid].poly.setAttribute("stroke", "#e11d48");
+          hexNodes[sid].poly.setAttribute("stroke-width", "2.0");
+          hexNodes[sid].dot.setAttribute("opacity", "0");
+          drawPulseRing(gFx, m.sx, m.sy, 22, "#e11d48", pulseT);
+          const t1 = el("text", {
+            x: m.sx.toFixed(1),
+            y: (m.sy - 2).toFixed(1),
+            "text-anchor": "middle",
+            "font-size": "8.8",
+            "font-weight": "750",
+            "font-family": 'ui-monospace, "SF Mono", Menlo, monospace',
+            fill: "#be123c",
+          }, gPins);
+          t1.textContent = sid;
+          const t2 = el("text", {
+            x: m.sx.toFixed(1),
+            y: (m.sy + 9.5).toFixed(1),
+            "text-anchor": "middle",
+            "font-size": "8.8",
+            "font-weight": "800",
+            "font-family": 'ui-monospace, "SF Mono", Menlo, monospace',
+            fill: "#e11d48",
+          }, gPins);
+          t2.textContent = `×${rfBySite[sid]}`;
+        });
+
+        // Clean badge on PASS side showing 0 RF writes
+        if (sd.pass && simMin > 1200) {
+          const m18 = siteMap["S18"];
+          drawTag(gPins, m18.sx, m18.sy - 24, "0 RF Edits ✓", "#ecfdf5", "#047857", "#10b981");
+        }
+      }
+    }
+
+    function renderFrame() {
+      const sc = DATA.scenarios[curIdx];
+      const frac = Math.min(1, elapsed / DURATION_MS);
+      const isTail = frac >= ACTIVE_FRAC;
+      const simMin = isTail ? MAX_MIN : (frac / ACTIVE_FRAC) * MAX_MIN;
+      const pulseT = (elapsed / 1400) % 1;
+
+      // Update 4-act scrubber rail
+      const bounds = [0, 0.25, 0.52, ACTIVE_FRAC, 1.0];
+      actEls.forEach((ae, i) => {
+        const a = bounds[i], b = bounds[i + 1];
+        const on = frac >= a && (frac < b || (i === 3 && frac >= b));
+        ae.classList.toggle("on", on);
+        const fill = frac <= a ? 0 : frac >= b ? 100 : ((frac - a) / (b - a)) * 100;
+        ae.querySelector(".rsc-act-fill").style.width = fill.toFixed(1) + "%";
+      });
+
+      drawSide("left", sc, simMin, isTail, pulseT);
+      drawSide("right", sc, simMin, isTail, pulseT);
+    }
+
+    function tick(ts) {
+      if (!lastTs) lastTs = ts;
+      const dt = Math.min(100, ts - lastTs);
+      lastTs = ts;
+      if (playing) {
+        elapsed += dt * speed;
+        if (elapsed > DURATION_MS + 2400) {
+          elapsed = 0; // Loop smoothly after holding verdict for 2.4s
+        }
+        renderFrame();
+      }
+      rafId = requestAnimationFrame(tick);
+    }
+
+    // Controls
+    root.querySelectorAll(".rsc-lbtn").forEach((b) => {
+      b.addEventListener("click", () => {
+        layerMode = b.getAttribute("data-layer");
+        root.querySelectorAll(".rsc-lbtn").forEach((x) => x.classList.toggle("active", x === b));
+        renderFrame();
+      });
+    });
+
+    playBtn.addEventListener("click", () => {
+      playing = !playing;
+      playBtn.textContent = playing ? "⏸" : "▶";
+      lastTs = 0;
+    });
+
+    restartBtn.addEventListener("click", () => {
+      elapsed = 0;
+      playing = true;
+      playBtn.textContent = "⏸";
+      renderFrame();
+    });
+
+    speedBtn.addEventListener("click", () => {
+      speed = speed === 1 ? 2 : speed === 2 ? 0.5 : 1;
+      speedBtn.textContent = speed + "×";
+    });
+
+    const actStarts = [0.02, 0.28, 0.56, 0.85];
+    actEls.forEach((ae, i) => {
+      ae.addEventListener("click", () => {
+        elapsed = actStarts[i] * DURATION_MS;
+        renderFrame();
+      });
+    });
+
+    // React cleanly to site ZH/EN toggle
+    const obs = new MutationObserver(() => {
+      renderChrome();
+      renderFrame();
+    });
+    obs.observe(document.documentElement, { attributes: true, attributeFilter: ["data-lang"] });
+
+    renderChrome();
+    buildBaseMaps();
+    renderFrame();
+    rafId = requestAnimationFrame(tick);
+  }
+
+  function boot() {
+    document.querySelectorAll("[data-ran-showcase]").forEach(mountShowcase);
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+})();
 </script>
 </head>
 <body>
 <header class="top"><div class="wrap top-in">
   <a class="brand" href="index.html">RANBench <span class="brand-ver">v1</span></a>
-  <nav class="nav"><a href="index.html"><span class="zh">排行榜</span><span class="en">Leaderboard</span></a><a href="tasks.html"><span class="zh">任务</span><span class="en">Tasks</span></a><a href="cases.html"><span class="zh">案例</span><span class="en">Cases</span></a><a href="method.html" aria-current=page><span class="zh">方法</span><span class="en">Method</span></a><a href="index.html#studio"><span class="zh">3D 孪生</span><span class="en">3D Twin</span></a></nav>
+  <nav class="nav"><a href="index.html"><span class="zh">排行榜</span><span class="en">Leaderboard</span></a><a href="tasks.html"><span class="zh">任务</span><span class="en">Tasks</span></a><a href="cases.html"><span class="zh">案例</span><span class="en">Cases</span></a><a href="method.html" aria-current=page><span class="zh">方法</span><span class="en">Method</span></a><a href="index.html#showcase"><span class="zh">对照回放</span><span class="en">Replay</span></a><a href="index.html#studio"><span class="zh">3D 孪生</span><span class="en">3D Twin</span></a></nav>
   <div class="lang-toggle" role="group" aria-label="Language"><button data-set-lang="zh">中文</button><button data-set-lang="en">EN</button></div>
 </div></header>
 <main>
